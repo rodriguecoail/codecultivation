@@ -13,6 +13,7 @@ def main():
     print("Plant: {}".format(plant.name.capitalize()))
     print("Height: {}cm".format(plant.height))
     print("Age: {} days".format(plant.age))
+    print()
     print("=== End of Program ===")
 
 
