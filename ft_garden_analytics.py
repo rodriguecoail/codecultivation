@@ -2,6 +2,10 @@
 
 class Plant:
     def __init__(self: Plant, name: str, height: float, age: float) -> None:
+        if name == "":
+            name = "Unknown Plant"
+            height = 0.0
+            age = 0
         self.set_name(name)
         self.set_height(height)
         self.set_age(age)
@@ -28,7 +32,7 @@ class Plant:
               .format(round(age), (age > 365)))
 
     def set_height(self: Plant, height: float):
-        if height > 0:
+        if height >= 0:
             self.__height = height
 
     def get_height(self: Plant) -> float:
@@ -41,7 +45,7 @@ class Plant:
         return self.__name
 
     def set_age(self: Plant, age: float):
-        if age > 0:
+        if age >= 0:
             self.__age = age
 
     def get_age(self: Plant) -> float:
@@ -209,37 +213,19 @@ class Seed(Flower):
 
     def grow(self: Seed):
         super().grow()
+        self.set_height(self.get_height() - 10)
         self.age()
         self.set_seeds(self.get_seeds() + 42)
 
     def age(self: Seed) -> None:
         super().age()
-        self.set_age(self.get_age() + 20)
+        self.set_age(self.get_age() + 19)
 
     def show(self: Seed):
         super().show()
         print("Seeds: {}"
               .format(self.get_seeds()))
 
-"""
-=== Seed
-Sunflower: 80.0cm, 45 days old
-Color: yellow
-Sunflower has not bloomed yet
-Seeds: 0
-[make sunflower grow, age and bloom]
-Sunflower: 110.0cm, 65 days old
-Color: yellow
-Sunflower is blooming beautifully!
-Seeds: 42
-[statistics for Sunflower]
-Stats: 1 grow, 1 age, 2 show
-
-=== Anonymous
-Unknown plant: 0.0cm, 0 days old
-[statistics for Unknown plant]
-Stats: 0 grow, 0 age, 1 show
-"""
 
 def main():
     print("=== Garden statistics ===")
